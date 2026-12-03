@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About",
@@ -39,15 +38,6 @@ export default function AboutPage() {
               <dd className="mt-2 text-lg text-ink">Hair Care</dd>
             </div>
           </dl>
-
-          <div className="mt-10 flex gap-8 text-[0.72rem] uppercase tracking-[0.22em]">
-            <Link href="/" className="text-ink hover:text-clay">
-              Products
-            </Link>
-            <Link href="/contact" className="text-ink hover:text-clay">
-              Contact
-            </Link>
-          </div>
         </div>
       </div>
     </main>
