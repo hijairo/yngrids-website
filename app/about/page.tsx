@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionLabel } from "@/components/SectionLabel";
 
 export const metadata: Metadata = {
   title: "About",
@@ -12,8 +11,7 @@ export default function AboutPage() {
     <main id="content" className="px-5 pt-28 pb-24 md:px-10 md:pt-36 md:pb-32">
       <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <SectionLabel index="02">About me</SectionLabel>
-          <h1 className="mt-6 font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
+          <h1 className="font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
             I make quiet things, meant to be kept.
           </h1>
         </div>
@@ -38,7 +36,7 @@ export default function AboutPage() {
             </div>
             <div>
               <dt className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">Practice</dt>
-              <dd className="mt-2 text-lg text-ink">Objects for everyday use</dd>
+              <dd className="mt-2 text-lg text-ink">Hair Care</dd>
             </div>
           </dl>
 

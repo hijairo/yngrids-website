@@ -94,8 +94,7 @@ export function ContactForm() {
           rows={5}
           value={fields.message}
           onChange={(event) => update("message", event.target.value)}
-          className="mt-3 w-full resize-y border-b border-line bg-transparent py-3 text-base text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
-          placeholder="A commission, a collaboration, or a question."
+          className="mt-3 w-full resize-y border-b border-line bg-transparent py-3 text-base text-ink outline-none transition-colors focus:border-ink"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
         />
@@ -107,10 +106,9 @@ export function ContactForm() {
       </label>
       <button
         type="submit"
-        className="mt-2 inline-flex h-12 w-full items-center justify-between border border-ink px-5 text-[0.72rem] uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper sm:w-64"
+        className="mt-2 inline-flex h-12 w-full items-center justify-center border border-ink px-5 text-[0.72rem] uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper sm:w-64"
       >
-        Send note
-        <span aria-hidden="true">→</span>
+        Send
       </button>
     </form>
   );

@@ -74,7 +74,7 @@ export function Navbar() {
           className="font-serif text-2xl tracking-tight text-ink"
           onClick={() => setOpen(false)}
         >
-          yngrid&apos;s products
+          yngrids products
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">

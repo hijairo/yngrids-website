@@ -50,21 +50,10 @@ async function ProductDetails({ params }: ProductPageProps) {
     <main id="content" className="px-5 pt-28 pb-24 md:px-10 md:pt-36 md:pb-32">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
-          <p className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">
-            {project.index}
-            <span className="mx-2 text-line">/</span>
-            {project.category}
-          </p>
-          <h1 className="mt-5 font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
+          <h1 className="font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
             {project.title}
           </h1>
           <p className="mt-8 max-w-md text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
-          <Link
-            href="/"
-            className="mt-10 inline-flex text-[0.72rem] uppercase tracking-[0.22em] text-ink hover:text-clay"
-          >
-            All products
-          </Link>
         </div>
         <div className="lg:col-span-6">
           <ProjectPlate project={project} />

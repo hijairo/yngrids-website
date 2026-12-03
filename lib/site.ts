@@ -7,7 +7,6 @@ export const site = {
   phone: "+1 (212) 555-0148",
   phoneHref: "tel:+12125550148",
   address: ["Perth Amboy, NJ 08861"],
-  hours: "Tuesday–Friday, by appointment",
   year: "2026",
   description:
     "Yngrids is a New York studio designing products, spaces, and identities with restraint.",
