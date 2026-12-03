@@ -1,6 +1,6 @@
 export function Hero() {
   return (
-    <section className="relative flex flex-col overflow-hidden px-5 pt-28 pb-10 md:min-h-[72svh] md:px-10 md:pb-14">
+    <section className="relative flex flex-col overflow-hidden px-5 pt-28 md:min-h-[72svh] md:px-10">
       <div className="pointer-events-none absolute top-32 right-8 hidden text-clay/80 md:block" aria-hidden="true">
         <svg viewBox="0 0 220 260" className="h-44 w-40 md:h-64 md:w-56" fill="none">
           <path d="M112 150c18 28 16 62-2 92" stroke="currentColor" strokeWidth="1.2" />
