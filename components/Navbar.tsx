@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { HashLink } from "@/components/HashLink";
 import { productPath, projects } from "@/lib/projects";
-import { navLinks, site } from "@/lib/site";
+import { navLinks } from "@/lib/site";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -193,11 +193,6 @@ export function Navbar() {
                 </li>
               ))}
           </ul>
-          <p className="text-sm text-muted">
-            {site.location}
-            <span className="mx-2 text-line">/</span>
-            Est. {site.established}
-          </p>
         </nav>
       )}
     </header>

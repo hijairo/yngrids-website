@@ -1,7 +1,7 @@
 export function Hero() {
   return (
-    <section className="relative flex min-h-svh flex-col justify-end overflow-hidden px-5 pt-28 pb-10 md:px-10 md:pb-14">
-      <div className="pointer-events-none absolute top-28 right-2 text-clay/80 md:top-32 md:right-8" aria-hidden="true">
+    <section className="relative flex flex-col overflow-hidden px-5 pt-28 pb-10 md:min-h-[72svh] md:px-10 md:pb-14">
+      <div className="pointer-events-none absolute top-32 right-8 hidden text-clay/80 md:block" aria-hidden="true">
         <svg viewBox="0 0 220 260" className="h-44 w-40 md:h-64 md:w-56" fill="none">
           <path d="M112 150c18 28 16 62-2 92" stroke="currentColor" strokeWidth="1.2" />
           <path d="M110 188c22 6 38 22 42 40" stroke="currentColor" strokeWidth="1" />
@@ -30,17 +30,17 @@ export function Hero() {
           <p>Based in New Jersey</p>
         </div>
 
-        <div className="flex flex-1 flex-col justify-end pt-16">
+        <div className="flex flex-col justify-end pt-10 md:flex-1 md:pt-16">
           <p className="rise text-[0.72rem] uppercase tracking-[0.28em] text-clay" style={{ animationDelay: "80ms" }}>
-            A practice of restraint
+            With great love
           </p>
           <h1
             className="rise mt-5 max-w-5xl font-serif text-[clamp(3.4rem,11vw,8.6rem)] leading-[0.88] tracking-[-0.035em] text-ink"
             style={{ animationDelay: "140ms" }}
           >
-            Quiet form,
+            Natural, homemade
             <br />
-            lasting use.
+            hair care.
           </h1>
         </div>
 
@@ -48,8 +48,8 @@ export function Hero() {
           className="rise mt-12 border-t border-line pt-8 md:mt-16"
           style={{ animationDelay: "260ms" }}
         >
-          <p className="max-w-sm text-base leading-relaxed text-muted md:text-lg">
-            Yngrids designs objects, rooms, and identities for people who want less, made carefully.
+          <p className="mx-auto max-w-xl text-center text-base leading-relaxed text-muted md:text-lg">
+            Yngrid&apos;s natural homemade hair care products made for people who take great care of their hair.
           </p>
         </div>
       </div>
