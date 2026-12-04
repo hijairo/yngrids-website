@@ -16,6 +16,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-outfit), "Avenir Next", "Segoe UI", sans-serif;
   --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", serif;
+  --font-script: var(--font-great-vibes), "Segoe Script", cursive;
 }
 
 html {
@@ -52,6 +53,44 @@ body {
 .rise {
   animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+.script-mark,
+.hero-plate {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: inline-block;
+}
+
+.script-mark {
+  line-height: 1.15;
+}
+
+.hero-plate {
+  width: min-content;
+  max-width: 100%;
+}
+
+
+.script-mark::before,
+.hero-plate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.16em -0.55em;
+  background: rgba(255, 253, 248, 0.42);
+  pointer-events: none;
+}
+
+.script-mark::before {
+  border-radius: 9999px;
+}
+
+.hero-plate::before {
+  inset: -0.16em;
+  border-radius: 1.5rem;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   html {

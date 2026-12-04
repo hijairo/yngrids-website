@@ -49,11 +49,11 @@ async function ProductDetails({ params }: ProductPageProps) {
   return (
     <main id="content" className="px-5 pt-28 pb-24 md:px-10 md:pt-36 md:pb-32">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-6">
-          <h1 className="font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
+        <div className="text-center lg:col-span-6">
+          <h1 className="script-mark font-script text-5xl text-muted sm:text-6xl md:text-7xl">
             {project.title}
           </h1>
-          <p className="mt-8 max-w-md text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
+          <p className="mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
         </div>
         <div className="lg:col-span-6">
           <ProjectPlate project={project} />

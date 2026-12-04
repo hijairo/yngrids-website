@@ -31,21 +31,21 @@ export function Hero() {
         </div>
 
         <div className="flex flex-col justify-end pt-10 md:flex-1 md:pt-16">
-          <p className="rise text-[0.72rem] uppercase tracking-[0.28em] text-clay" style={{ animationDelay: "80ms" }}>
+          <p className="rise font-script text-4xl text-clay" style={{ animationDelay: "80ms" }}>
             With great love
           </p>
           <h1
             className="rise mt-5 max-w-5xl font-serif text-[clamp(3.4rem,11vw,8.6rem)] leading-[0.88] tracking-[-0.035em] text-ink"
             style={{ animationDelay: "140ms" }}
           >
-            Natural, homemade
-            <br />
-            hair care.
+            <span className="hero-plate">
+              Natural, homemade<br />hair care.
+            </span>
           </h1>
         </div>
 
         <div
-          className="rise mt-12 border-t border-line pt-8 md:mt-16"
+          className="rise mt-12 border-t border-line pt-8 pb-8 md:mt-16"
           style={{ animationDelay: "260ms" }}
         >
           <p className="mx-auto max-w-xl text-center text-base leading-relaxed text-muted md:text-lg">

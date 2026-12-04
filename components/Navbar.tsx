@@ -71,10 +71,10 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-10">
         <Link
           href="/"
-          className="font-serif text-2xl tracking-tight text-ink"
+          className="script-mark font-script text-2xl text-muted"
           onClick={() => setOpen(false)}
         >
-          yngrids products
+          Yngrid Hair Products
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">

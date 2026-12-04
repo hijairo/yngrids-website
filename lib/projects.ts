@@ -1,75 +1,68 @@
-export type Motif = "arc" | "bars" | "frame" | "rings" | "grain" | "grid";
-
 export type Project = {
   slug: string;
   index: string;
   title: string;
   category: string;
   summary: string;
-  motif: Motif;
-  palette: [string, string, string];
+  image: string;
 };
 
 export const projects: Project[] = [
   {
     index: "01",
-    slug: "atelier-lamp",
-    title: "Atelier Lamp",
-    category: "Product",
-    summary:
-      "A hand-thrown ceramic base and a linen shade. One switch, and nothing added for effect.",
-    motif: "arc",
-    palette: ["#f6d5df", "#e8a0b4", "#6b3048"],
+    slug: "shampoo",
+    title: "Shampoo",
+    category: "Hair",
+    summary: "A salt-free shampoo with clove and rosemary. It cleans gently and leaves hair soft.",
+    image: "/products/shampoo.png",
   },
   {
     index: "02",
-    slug: "field-notes",
-    title: "Field Notes",
-    category: "Packaging",
-    summary:
-      "A paper system for a small tea grower. Uncoated stock, a single ink, and a fold that closes itself.",
-    motif: "bars",
-    palette: ["#fde8ee", "#8d3d56", "#e7b4c4"],
+    slug: "hair-mask",
+    title: "Hair Mask",
+    category: "Hair",
+    summary: "A hair mask made with clove and rosemary, for hair that needs a deeper rest.",
+    image: "/products/hair-mask.png",
   },
   {
     index: "03",
-    slug: "north-room",
-    title: "North Room",
-    category: "Interior",
-    summary:
-      "A reading room in a Brooklyn townhouse. Oak, limewash, and one long window seat.",
-    motif: "frame",
-    palette: ["#f3d0dc", "#c98aa0", "#5c2a3e"],
+    slug: "hair-oil",
+    title: "Hair Oil",
+    category: "Hair",
+    summary: "A light hair oil for shine and softness, finished with a dropper for daily use.",
+    image: "/products/hair-oil.png",
   },
   {
     index: "04",
-    slug: "still-water",
-    title: "Still Water",
-    category: "Identity",
-    summary:
-      "A fragrance house named for a lake. Wordmark, bottle, and a label with almost nothing on it.",
-    motif: "rings",
-    palette: ["#f8e4ea", "#d4a3b5", "#4a2434"],
+    slug: "curl-gel",
+    title: "Curl Gel",
+    category: "Hair",
+    summary: "An alcohol-free curl gel that defines curls and helps keep frizz down.",
+    image: "/products/curl-gel.png",
   },
   {
     index: "05",
-    slug: "line-and-grain",
-    title: "Line & Grain",
-    category: "Furniture",
-    summary:
-      "A dining table in white ash. The joint is the only detail, and it is meant to be seen.",
-    motif: "grain",
-    palette: ["#fbe3ea", "#d46b8a", "#6e2e45"],
+    slug: "heat-protector",
+    title: "Heat Protector",
+    category: "Hair",
+    summary: "A light heat protector to mist on before styling.",
+    image: "/products/heat-protector.png",
   },
   {
     index: "06",
-    slug: "paper-archive",
-    title: "Paper Archive",
-    category: "Editorial",
-    summary:
-      "A biannual journal. Wide margins, a cut serif for titles, and photographs printed warm.",
-    motif: "grid",
-    palette: ["#fff5f7", "#7a3450", "#e8a8bc"],
+    slug: "face-cream",
+    title: "Face Cream",
+    category: "Skin",
+    summary: "A face cream for everyday care, made to sit lightly on the skin.",
+    image: "/products/face-cream.png",
+  },
+  {
+    index: "07",
+    slug: "soap",
+    title: "Soap",
+    category: "Skin",
+    summary: "A handmade soap bar, wrapped and labeled by hand.",
+    image: "/products/soap.png",
   },
 ];
 
