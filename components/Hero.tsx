@@ -40,7 +40,7 @@ export function Hero() {
           style={{ animationDelay: "260ms" }}
         >
           <p className="mx-auto max-w-xl text-center text-base leading-relaxed text-muted md:text-lg">
-            Yngrid&apos;s natural homemade hair care products made for people who take great care of their hair.
+            Yngrid&apos;s healthy alternative hair care products for simple quality hair support.
           </p>
         </div>
       </div>

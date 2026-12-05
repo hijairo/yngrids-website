@@ -48,7 +48,7 @@ async function ProductDetails({ params }: ProductPageProps) {
 
   return (
     <main id="content" className="px-5 pt-24 pb-6 md:px-10 md:pt-28 md:pb-8">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 md:gap-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 rounded-sm border border-[#e7b4c4] bg-[#fde8ee] p-6 md:gap-8 md:p-8">
         <div className="w-full text-center">
           <h1 className="script-mark font-script text-5xl text-muted sm:text-6xl md:text-7xl">
             {project.title}
