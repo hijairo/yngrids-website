@@ -6,8 +6,7 @@ export const site = {
   email: "yngridsproducts@gmail.com",
   phone: "+1 (212) 555-0148",
   phoneHref: "tel:+12125550148",
-  whatsappHref: "https://wa.me/12125550148",
-  instagram: "",
+  instagram: "https://www.instagram.com/yngridsproducts/",
   address: ["Perth Amboy, NJ 08861"],
   year: "2026",
   description:

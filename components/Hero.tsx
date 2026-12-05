@@ -1,5 +1,14 @@
 import Image from "next/image";
 
+const productSetFade = {
+  maskImage:
+    "linear-gradient(to right, transparent, black 14%, black 86%, transparent), linear-gradient(to bottom, transparent, black 16%, black 84%, transparent)",
+  WebkitMaskImage:
+    "linear-gradient(to right, transparent, black 14%, black 86%, transparent), linear-gradient(to bottom, transparent, black 16%, black 84%, transparent)",
+  maskComposite: "intersect",
+  WebkitMaskComposite: "destination-in",
+} as const;
+
 export function Hero() {
   return (
     <section className="relative flex flex-col overflow-hidden px-5 pt-28 md:min-h-[72svh] md:px-10">
@@ -24,12 +33,13 @@ export function Hero() {
           </div>
           <div className="min-h-0 min-w-0 w-full overflow-hidden md:h-full">
             <Image
-              src="/products/product-set.png"
+              src="/products/product-set-2.png"
               alt="Yngrid hair product set"
               width={1536}
               height={1024}
               priority
               sizes="(min-width: 768px) 60vw, 90vw"
+              style={productSetFade}
               className="h-auto w-full object-contain md:h-full"
             />
           </div>
