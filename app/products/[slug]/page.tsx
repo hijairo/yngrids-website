@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ProductZoom } from "@/components/ProductZoom";
 import { ProjectPlate } from "@/components/ProjectPlate";
 import { getProject, productPath, projects } from "@/lib/projects";
 
@@ -56,7 +57,9 @@ async function ProductDetails({ params }: ProductPageProps) {
           <p className="mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
         </div>
         <div className="grid w-full items-center gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-16">
-          <ProjectPlate project={project} />
+          <ProductZoom image={project.image} alt={project.title} mode="always">
+            <ProjectPlate project={project} />
+          </ProductZoom>
           <ul className="mx-auto w-full max-w-md list-disc space-y-4 pl-5 text-base leading-relaxed text-muted marker:text-clay md:mx-0 md:text-lg">
             {project.points.map((point) => (
               <li key={point}>{point}</li>

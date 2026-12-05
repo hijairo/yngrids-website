@@ -41,18 +41,18 @@ export function ProjectPlate({
           sizes={fill ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 55vw, 100vw"}
         />
       </div>
-      <div className={`absolute left-1/2 top-1/2 z-10 w-[48%] -translate-x-1/2 -translate-y-1/2${fill ? " md:w-[56%]" : ""}`}>
-        <div className="relative aspect-square">
+      <div className="absolute left-1/2 top-1/2 z-10 w-[64%] -translate-x-1/2 -translate-y-1/2">
+        <div data-product-photo className="relative aspect-square">
           <Image
             src={project.image}
             alt={project.title}
             fill
             className={`object-contain drop-shadow-[0_10px_18px_rgba(76,36,52,0.18)]${
               enlargeOnHover
-                ? " origin-center motion-safe:transition-[scale] motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover/plate:scale-110 motion-safe:group-focus-visible/plate:scale-110"
+                ? " origin-center motion-safe:transition-[scale] motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover/plate:scale-105 motion-safe:group-focus-visible/plate:scale-105 motion-safe:group-has-[:focus-visible]/plate:scale-105"
                 : ""
             }`}
-            sizes={fill ? "(min-width: 1024px) 30vw, 48vw" : "(min-width: 1024px) 18vw, 42vw"}
+            sizes={fill ? "(min-width: 1024px) 34vw, 64vw" : "(min-width: 1024px) 26vw, 64vw"}
           />
         </div>
       </div>

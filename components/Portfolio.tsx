@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProductZoom } from "@/components/ProductZoom";
 import { ProjectPlate } from "@/components/ProjectPlate";
 import { Reveal } from "@/components/Reveal";
 import { productPath, projects } from "@/lib/projects";
@@ -27,9 +28,14 @@ export function Portfolio() {
                         : "-mx-6 md:col-span-8 md:col-start-5 md:mx-0"
                     }
                   >
-                    <Link href={productPath(project.slug)} aria-label={project.title} className="group/plate block">
+                    <ProductZoom
+                      image={project.image}
+                      alt={project.title}
+                      mode="mobile"
+                      href={productPath(project.slug)}
+                    >
                       <ProjectPlate project={project} fill enlargeOnHover />
-                    </Link>
+                    </ProductZoom>
                   </div>
                 </article>
               </Reveal>

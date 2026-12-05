@@ -11,16 +11,8 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const productsRef = useRef<HTMLDivElement>(null);
   const productsActive = pathname === "/" || pathname.startsWith("/products/");
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -64,9 +56,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-paper/90 backdrop-blur-md transition-colors duration-300 ${
-        scrolled || open ? "border-b border-line" : "border-b border-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md transition-colors duration-300"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-10">
         <Link
