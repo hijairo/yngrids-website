@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Yngrid, the maker behind Yngrid's Products in Perth Amboy, New Jersey.",
+  description: "About Yngrid, who makes homemade hair care in Perth Amboy, New Jersey.",
 };
 
 const floralEdgeFade = {
@@ -37,10 +37,10 @@ export default function AboutPage() {
         <div className="absolute left-1/2 top-1/2 z-10 w-[min(17rem,74%)] -translate-x-1/2 -translate-y-1/2 sm:w-[min(20rem,42%)] lg:w-[min(30rem,36%)]">
           <div className="space-y-4 text-sm leading-relaxed text-muted sm:space-y-5 sm:text-base lg:space-y-6 lg:text-lg [text-shadow:0_0_10px_#fbf3f6,0_1px_0_#fbf3f6]">
             <p>
-              I&apos;m Yngrid. Yngrid&apos;s Products is my small practice in Perth Amboy, New Jersey.
+              I&apos;m Yngrid. I make homemade hair care in Perth Amboy, New Jersey.
             </p>
             <p>
-              Each piece starts with a use, then a material, then as little else as it needs. The palette stays soft on purpose: blush, rose, and the kind of quiet that belongs in a room you live in.
+              The line is a healthy alternative for everyday hair: shampoo, masks, oils, gels, and creams, kept simple and made with great love.
             </p>
             <p>
               The home page is the current collection. If something there is for you, write to me from the contact page.
