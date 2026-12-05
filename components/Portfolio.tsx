@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ProductZoom } from "@/components/ProductZoom";
 import { ProjectPlate } from "@/components/ProjectPlate";
 import { Reveal } from "@/components/Reveal";
-import { productPath, projects } from "@/lib/projects";
+import { formatPrice, productPath, projects } from "@/lib/projects";
 
 export function Portfolio() {
   return (
@@ -20,6 +19,14 @@ export function Portfolio() {
                       </Link>
                     </h3>
                     <p className="mx-auto mt-4 max-w-md text-center text-base leading-relaxed text-muted md:max-w-xs">{project.summary}</p>
+                    <div className="mt-2.5 flex flex-col items-center">
+                      <span className="flex size-16 items-center justify-center rounded-full bg-[rgba(255,253,248,0.42)] text-sm text-ink">
+                        {formatPrice(project.price)}
+                      </span>
+                      {project.priceNote ? (
+                        <p className="mt-1 text-center text-xs text-muted">{project.priceNote}</p>
+                      ) : null}
+                    </div>
                   </div>
                   <div
                     className={
@@ -28,14 +35,9 @@ export function Portfolio() {
                         : "-mx-6 md:col-span-8 md:col-start-5 md:mx-0"
                     }
                   >
-                    <ProductZoom
-                      image={project.image}
-                      alt={project.title}
-                      mode="mobile"
-                      href={productPath(project.slug)}
-                    >
+                    <Link href={productPath(project.slug)} className="group/plate relative block">
                       <ProjectPlate project={project} fill enlargeOnHover />
-                    </ProductZoom>
+                    </Link>
                   </div>
                 </article>
               </Reveal>

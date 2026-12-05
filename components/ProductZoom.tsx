@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -11,8 +10,6 @@ const SCALE = 5.5;
 type ProductZoomProps = {
   image: string;
   alt: string;
-  mode: "mobile" | "always";
-  href?: string;
   children: ReactNode;
 };
 
@@ -53,7 +50,7 @@ function lensFrame(photo: DOMRect, clientX: number, clientY: number): LensFrame 
   };
 }
 
-export function ProductZoom({ image, alt, mode, href, children }: ProductZoomProps) {
+export function ProductZoom({ image, alt, children }: ProductZoomProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [lens, setLens] = useState<LensFrame | null>(null);
 
@@ -64,16 +61,6 @@ export function ProductZoom({ image, alt, mode, href, children }: ProductZoomPro
       if (dialog.open) dialog.close();
     };
   }, []);
-
-  useEffect(() => {
-    if (mode !== "mobile") return;
-    const media = window.matchMedia("(min-width: 768px)");
-    const closeOnDesktop = () => {
-      if (media.matches) dialogRef.current?.close();
-    };
-    media.addEventListener("change", closeOnDesktop);
-    return () => media.removeEventListener("change", closeOnDesktop);
-  }, [mode]);
 
   useEffect(() => {
     if (!lens) return;
@@ -97,7 +84,6 @@ export function ProductZoom({ image, alt, mode, href, children }: ProductZoomPro
 
   function openZoom() {
     setLens(null);
-    if (mode === "mobile" && window.matchMedia("(min-width: 768px)").matches) return;
     dialogRef.current?.showModal();
   }
 
@@ -110,7 +96,6 @@ export function ProductZoom({ image, alt, mode, href, children }: ProductZoomPro
   }
 
   function trackLens(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (mode !== "always") return;
     if (event.pointerType !== "mouse" || !hoverZoomAllowed() || dialogRef.current?.open) {
       setLens(null);
       return;
@@ -153,22 +138,15 @@ export function ProductZoom({ image, alt, mode, href, children }: ProductZoomPro
       : null;
 
   return (
-    <div className={href ? "group/plate relative" : "relative"}>
-      {href ? (
-        <Link href={href} aria-label={alt} className="absolute inset-0 z-30 hidden md:block" />
-      ) : null}
+    <div className="relative">
       <button
         type="button"
-        className={
-          mode === "mobile"
-            ? "absolute inset-0 z-20 cursor-zoom-in md:hidden"
-            : "absolute inset-0 z-20 cursor-zoom-in"
-        }
+        className="absolute inset-0 z-20 cursor-zoom-in"
         aria-label={`Enlarge ${alt}`}
         onClick={openZoom}
-        onPointerMove={mode === "always" ? trackLens : undefined}
-        onPointerLeave={mode === "always" ? hideLens : undefined}
-        onPointerCancel={mode === "always" ? hideLens : undefined}
+        onPointerMove={trackLens}
+        onPointerLeave={hideLens}
+        onPointerCancel={hideLens}
       />
       {children}
       {lensPopup}

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProductZoom } from "@/components/ProductZoom";
 import { ProjectPlate } from "@/components/ProjectPlate";
-import { getProject, productPath, projects } from "@/lib/projects";
+import { formatPrice, getProject, productPath, projects } from "@/lib/projects";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -57,14 +57,24 @@ async function ProductDetails({ params }: ProductPageProps) {
           <p className="mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
         </div>
         <div className="grid w-full items-center gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-16">
-          <ProductZoom image={project.image} alt={project.title} mode="always">
+          <ProductZoom image={project.image} alt={project.title}>
             <ProjectPlate project={project} />
           </ProductZoom>
-          <ul className="mx-auto w-full max-w-md list-disc space-y-4 pl-5 text-base leading-relaxed text-muted marker:text-clay md:mx-0 md:text-lg">
-            {project.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
+          <div className="w-full">
+            <ul className="mx-auto w-full max-w-md list-disc space-y-4 pl-5 text-base leading-relaxed text-muted marker:text-clay md:mx-0 md:text-lg">
+              {project.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <div className="mt-2.5 flex flex-col items-center">
+              <span className="flex size-16 items-center justify-center rounded-full bg-[rgba(255,253,248,0.42)] text-sm text-ink">
+                {formatPrice(project.price)}
+              </span>
+              {project.priceNote ? (
+                <p className="mt-1 text-center text-xs text-muted">{project.priceNote}</p>
+              ) : null}
+            </div>
+          </div>
         </div>
       </div>
 
