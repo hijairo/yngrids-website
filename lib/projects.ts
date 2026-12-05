@@ -4,6 +4,7 @@ export type Project = {
   title: string;
   category: string;
   summary: string;
+  points: [string, string, string];
   image: string;
 };
 
@@ -14,6 +15,7 @@ export const projects: Project[] = [
     title: "Shampoo",
     category: "Hair",
     summary: "A salt-free shampoo with clove and rosemary. It cleans gently and leaves hair soft.",
+    points: ["Salt-free", "Clove and rosemary", "Cleans gently and leaves hair soft"],
     image: "/products/shampoo.png",
   },
   {
@@ -22,6 +24,7 @@ export const projects: Project[] = [
     title: "Hair Mask",
     category: "Hair",
     summary: "A hair mask made with clove and rosemary, for hair that needs a deeper rest.",
+    points: ["Clove and rosemary", "A deeper rest for hair", "Made to be worked through"],
     image: "/products/hair-mask.png",
   },
   {
@@ -30,6 +33,7 @@ export const projects: Project[] = [
     title: "Hair Oil",
     category: "Hair",
     summary: "A light hair oil for shine and softness, finished with a dropper for daily use.",
+    points: ["A light oil for shine and softness", "A dropper for daily use", "A little goes a long way"],
     image: "/products/hair-oil.png",
   },
   {
@@ -38,6 +42,7 @@ export const projects: Project[] = [
     title: "Curl Gel",
     category: "Hair",
     summary: "An alcohol-free curl gel that defines curls and helps keep frizz down.",
+    points: ["Alcohol-free", "Defines curls", "Helps keep frizz down"],
     image: "/products/curl-gel.png",
   },
   {
@@ -46,6 +51,7 @@ export const projects: Project[] = [
     title: "Heat Protector",
     category: "Hair",
     summary: "A light heat protector to mist on before styling.",
+    points: ["A light mist", "Use before styling", "Helps shield hair from heat"],
     image: "/products/heat-protector.png",
   },
   {
@@ -54,6 +60,7 @@ export const projects: Project[] = [
     title: "Face Cream",
     category: "Skin",
     summary: "A face cream for everyday care, made to sit lightly on the skin.",
+    points: ["Everyday care", "Sits lightly on the skin", "Made for regular use"],
     image: "/products/face-cream.png",
   },
   {
@@ -62,6 +69,7 @@ export const projects: Project[] = [
     title: "Soap",
     category: "Skin",
     summary: "A handmade soap bar, wrapped and labeled by hand.",
+    points: ["Handmade", "Wrapped and labeled by hand", "A simple bar for everyday washing"],
     image: "/products/soap.png",
   },
 ];

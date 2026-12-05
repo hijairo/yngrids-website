@@ -27,7 +27,7 @@ export default function ProductPage({ params }: ProductPageProps) {
   return (
     <Suspense
       fallback={
-        <main id="content" className="px-5 pt-36 pb-24 text-muted md:px-10">
+        <main id="content" className="px-5 pt-24 pb-6 text-muted md:px-10 md:pt-28 md:pb-8">
           Loading
         </main>
       }
@@ -47,21 +47,26 @@ async function ProductDetails({ params }: ProductPageProps) {
   const next = projects[index + 1];
 
   return (
-    <main id="content" className="px-5 pt-28 pb-24 md:px-10 md:pt-36 md:pb-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="text-center lg:col-span-6">
+    <main id="content" className="px-5 pt-24 pb-6 md:px-10 md:pt-28 md:pb-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 md:gap-8">
+        <div className="w-full text-center">
           <h1 className="script-mark font-script text-5xl text-muted sm:text-6xl md:text-7xl">
             {project.title}
           </h1>
           <p className="mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
         </div>
-        <div className="lg:col-span-6">
+        <div className="grid w-full items-center gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-16">
           <ProjectPlate project={project} />
+          <ul className="mx-auto w-full max-w-md list-disc space-y-4 pl-5 text-base leading-relaxed text-muted marker:text-clay md:mx-0 md:text-lg">
+            {project.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
       <nav
-        className="mx-auto mt-20 grid max-w-7xl gap-6 border-t border-line pt-8 sm:grid-cols-2"
+        className="mx-auto mt-6 grid max-w-7xl grid-cols-2 gap-6 border-t border-line pt-4"
         aria-label="More products"
       >
         {previous ? (
@@ -75,7 +80,7 @@ async function ProductDetails({ params }: ProductPageProps) {
           <span />
         )}
         {next ? (
-          <Link href={productPath(next.slug)} className="group sm:text-right">
+          <Link href={productPath(next.slug)} className="group text-right">
             <p className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">Next</p>
             <p className="mt-2 font-serif text-2xl tracking-tight text-ink transition-colors group-hover:text-clay">
               {next.title}

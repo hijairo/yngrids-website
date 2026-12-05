@@ -10,10 +10,26 @@ const floralEdgeFade = {
   WebkitMaskComposite: "destination-in",
 } as const;
 
-export function ProjectPlate({ project }: { project: Project }) {
+export function ProjectPlate({
+  project,
+  fill = false,
+  enlargeOnHover = false,
+}: {
+  project: Project;
+  fill?: boolean;
+  enlargeOnHover?: boolean;
+}) {
   return (
-    <div className="relative aspect-[4/5] overflow-visible bg-transparent">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-full -translate-x-1/2 -translate-y-1/2 md:w-[min(130%,calc(100%+3.5rem))]">
+    <div
+      className={`relative overflow-visible bg-transparent ${fill ? "aspect-[3/2]" : "w-full min-w-0"}`}
+    >
+      <div
+        className={
+          fill
+            ? "pointer-events-none absolute left-1/2 top-1/2 z-0 w-full -translate-x-1/2 -translate-y-1/2"
+            : "pointer-events-none relative left-1/2 z-0 w-full -translate-x-1/2 md:w-[min(130%,calc(100%+3.5rem))]"
+        }
+      >
         <Image
           src="/products/floral-background.png"
           alt=""
@@ -22,17 +38,21 @@ export function ProjectPlate({ project }: { project: Project }) {
           aria-hidden
           style={floralEdgeFade}
           className="h-auto w-full object-contain mix-blend-darken"
-          sizes="(min-width: 768px) 55vw, 100vw"
+          sizes={fill ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 55vw, 100vw"}
         />
       </div>
-      <div className="absolute left-1/2 top-1/2 z-10 w-[48%] -translate-x-1/2 -translate-y-1/2">
+      <div className={`absolute left-1/2 top-1/2 z-10 w-[48%] -translate-x-1/2 -translate-y-1/2${fill ? " md:w-[56%]" : ""}`}>
         <div className="relative aspect-square">
           <Image
             src={project.image}
             alt={project.title}
             fill
-            className="object-contain drop-shadow-[0_10px_18px_rgba(76,36,52,0.18)]"
-            sizes="(min-width: 1024px) 18vw, 42vw"
+            className={`object-contain drop-shadow-[0_10px_18px_rgba(76,36,52,0.18)]${
+              enlargeOnHover
+                ? " origin-center motion-safe:transition-[scale] motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover/plate:scale-110 motion-safe:group-focus-visible/plate:scale-110"
+                : ""
+            }`}
+            sizes={fill ? "(min-width: 1024px) 30vw, 48vw" : "(min-width: 1024px) 18vw, 42vw"}
           />
         </div>
       </div>

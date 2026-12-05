@@ -11,24 +11,24 @@ export function Portfolio() {
             const plateLeft = index % 2 === 1;
             return (
               <Reveal key={project.title}>
-                <article className="group grid items-center gap-6 overflow-hidden rounded-sm border border-[#e7b4c4] bg-[#fde8ee] p-6 max-md:-mx-5 md:grid-cols-12 md:gap-10 md:p-8">
-                  <div className={plateLeft ? "md:col-span-6 md:col-start-7" : "md:col-span-6"}>
+                <article className="group grid items-center gap-3 overflow-hidden rounded-sm border border-[#e7b4c4] bg-[#fde8ee] p-6 max-md:pb-2 max-md:-mx-5 md:grid-cols-12 md:gap-10 md:p-8">
+                  <div className={plateLeft ? "md:col-span-4 md:col-start-9" : "md:col-span-4"}>
                     <h3 className="text-center font-script text-4xl sm:text-5xl">
                       <Link href={productPath(project.slug)} className="script-mark text-muted hover:text-clay">
                         {project.title}
                       </Link>
                     </h3>
-                    <p className="mx-auto mt-4 max-w-md text-center text-base leading-relaxed text-muted">{project.summary}</p>
+                    <p className="mx-auto mt-4 max-w-md text-center text-base leading-relaxed text-muted md:max-w-xs">{project.summary}</p>
                   </div>
                   <div
                     className={
                       plateLeft
-                        ? "-mx-6 md:col-span-6 md:col-start-1 md:row-start-1 md:mx-0"
-                        : "-mx-6 md:col-span-6 md:col-start-7 md:mx-0"
+                        ? "-mx-6 md:col-span-8 md:col-start-1 md:row-start-1 md:mx-0"
+                        : "-mx-6 md:col-span-8 md:col-start-5 md:mx-0"
                     }
                   >
-                    <Link href={productPath(project.slug)} aria-label={project.title} className="block">
-                      <ProjectPlate project={project} />
+                    <Link href={productPath(project.slug)} aria-label={project.title} className="group/plate block">
+                      <ProjectPlate project={project} fill enlargeOnHover />
                     </Link>
                   </div>
                 </article>

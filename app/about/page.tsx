@@ -27,17 +27,6 @@ export default function AboutPage() {
               The home page is the current collection. If something there is for you, write to me from the contact page.
             </p>
           </div>
-
-          <dl className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
-            <div>
-              <dt className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">Place</dt>
-              <dd className="mt-2 text-lg text-ink">Perth Amboy, New Jersey</dd>
-            </div>
-            <div>
-              <dt className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">Practice</dt>
-              <dd className="mt-2 text-lg text-ink">Hair Care</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </main>
