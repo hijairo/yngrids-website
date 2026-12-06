@@ -144,7 +144,7 @@ export function Navbar() {
       {open && (
         <nav
           id="mobile-menu"
-          className="flex min-h-[calc(100svh-4rem)] flex-col justify-between border-t border-line bg-paper px-5 py-10 md:hidden"
+          className="max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-paper px-5 pt-10 pb-16 md:hidden"
           aria-label="Mobile"
         >
           <ul className="flex flex-col gap-8">
