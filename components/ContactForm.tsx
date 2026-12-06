@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import { FormEvent, useRef, useState } from "react";
 
 type Fields = {
   name: string;
@@ -10,11 +11,13 @@ type Fields = {
 };
 
 const empty: Fields = { name: "", email: "", subject: "", message: "" };
+const formId = "xqpbkqwy";
 
 export function ContactForm() {
+  const [state, handleSubmit, reset] = useForm(formId);
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Partial<Fields>>({});
-  const [sentName, setSentName] = useState("");
+  const sentName = useRef("");
 
   function update(key: keyof Fields, value: string) {
     setFields((current) => ({ ...current, [key]: value }));
@@ -33,26 +36,31 @@ export function ContactForm() {
     return next;
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     const next = validate(fields);
     setErrors(next);
-    if (Object.keys(next).length > 0) return;
-    setSentName(fields.name.trim());
-    setFields(empty);
+    if (Object.keys(next).length > 0) {
+      event.preventDefault();
+      return;
+    }
+    sentName.current = fields.name.trim();
+    await handleSubmit(event);
   }
 
-  if (sentName) {
+  if (state.succeeded) {
     return (
       <div className="border-t border-ink pt-8" role="status">
-        <p className="font-serif text-4xl tracking-tight">Thank you, {sentName}.</p>
+        <p className="font-serif text-4xl tracking-tight">Thank you, {sentName.current}.</p>
         <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
-          This is a preview of the studio site, so the note stays in your browser and is not delivered.
+          Your message was sent. We will reply by email.
         </p>
         <button
           type="button"
           className="mt-8 text-[0.72rem] uppercase tracking-[0.22em] text-ink"
-          onClick={() => setSentName("")}
+          onClick={() => {
+            reset();
+            setFields(empty);
+          }}
         >
           Write another note
         </button>
@@ -79,8 +87,10 @@ export function ContactForm() {
         autoComplete="email"
         onChange={(value) => update("email", value)}
       />
+      <ValidationError errors={state.errors} field="email" className="-mt-6 text-sm text-clay" />
       <Field
         id="subject"
+        name="_subject"
         label="Subject"
         value={fields.subject}
         autoComplete="off"
@@ -104,11 +114,14 @@ export function ContactForm() {
           </span>
         )}
       </label>
+      <ValidationError errors={state.errors} field="message" className="-mt-6 text-sm text-clay" />
+      <ValidationError errors={state.errors} className="text-sm text-clay" />
       <button
         type="submit"
-        className="mt-2 inline-flex h-12 w-full items-center justify-center border border-ink px-5 text-[0.72rem] uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper sm:w-64"
+        disabled={state.submitting}
+        className="mt-2 inline-flex h-12 w-full items-center justify-center border border-ink px-5 text-[0.72rem] uppercase tracking-[0.22em] text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-60 sm:w-64"
       >
-        Send
+        {state.submitting ? "Sending" : "Send"}
       </button>
     </form>
   );
@@ -122,6 +135,7 @@ function Field({
   error,
   type = "text",
   autoComplete,
+  name,
 }: {
   id: string;
   label: string;
@@ -130,13 +144,14 @@ function Field({
   error?: string;
   type?: string;
   autoComplete?: string;
+  name?: string;
 }) {
   return (
     <label className="block" htmlFor={id}>
       <span className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">{label}</span>
       <input
         id={id}
-        name={id}
+        name={name ?? id}
         type={type}
         value={value}
         autoComplete={autoComplete}
