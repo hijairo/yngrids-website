@@ -1,0 +1,24 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "yngrids-website",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Must match "name". A mismatch fails deploy with error 10143.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "yngrids-website"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	}
+}

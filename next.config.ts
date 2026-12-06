@@ -5,8 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components require the Node.js event loop. On Workers they fail
+  // at runtime with Error 1101, and this site does not use `use cache`.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -18,3 +19,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+initOpenNextCloudflareForDev();
