@@ -23,8 +23,8 @@ const greatVibes = Great_Vibes({
 
 export const metadata: Metadata = {
   title: {
-    default: "Yngrids — Studio for considered objects",
-    template: "%s — Yngrids",
+    default: "Yngrid's Products - Homemade Hair Care",
+    template: "%s — Yngrid's Products - Homemade Hair Care",
   },
   description: site.description,
 };

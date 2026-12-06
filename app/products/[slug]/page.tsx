@@ -70,9 +70,6 @@ async function ProductDetails({ params }: ProductPageProps) {
               <span className="flex size-16 items-center justify-center rounded-full bg-[rgba(255,253,248,0.42)] text-sm text-ink">
                 {formatPrice(project.price)}
               </span>
-              {project.priceNote ? (
-                <p className="mt-1 text-center text-xs text-muted">{project.priceNote}</p>
-              ) : null}
             </div>
           </div>
         </div>

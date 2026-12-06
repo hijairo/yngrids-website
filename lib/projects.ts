@@ -7,7 +7,6 @@ export type Project = {
   points: [string, string, string];
   image: string;
   price: number;
-  priceNote?: string;
 };
 
 export function formatPrice(price: number) {
@@ -84,7 +83,6 @@ export const projects: Project[] = [
     points: ["Everyday care", "Sits lightly on the skin", "Made for regular use"],
     image: "/products/face-cream.png",
     price: 20,
-    priceNote: "(15 for regular)",
   },
   {
     index: "08",
