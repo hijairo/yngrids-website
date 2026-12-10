@@ -22,7 +22,7 @@ export const projects: Project[] = [
     summary: "A salt-free shampoo. It cleans gently and leaves hair soft.",
     points: ["Salt-free", "Cleans gently", "Leaves hair soft"],
     image: "/products/shampoo.png",
-    price: 15,
+    price: 14,
   },
   {
     index: "02",
