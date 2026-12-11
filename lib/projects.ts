@@ -52,7 +52,7 @@ export const projects: Project[] = [
     summary: "An alcohol-free curl gel that defines curls and helps keep frizz down.",
     points: ["Alcohol-free", "Defines curls", "Helps keep frizz down"],
     image: "/products/curl-gel.png",
-    price: 13,
+    price: 12,
   },
   {
     index: "05",
